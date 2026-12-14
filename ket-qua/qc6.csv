@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,khong,khong,1,0,LBL,Rework,Sua chieu dai cuboid track 3 f10-19 ve ~4.35 m khop cum LiDAR (size_cv <= 0.05); cam01 khong lech calib/sync
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hieu chinh lai ngoai tham so cam03 tu frame 8-19 de do lech trung vi <= 0.5 do (~9 px); doan f0-7 dat chuan
+sequence_01,cam05,khong,khong,1,0,LBL,Rework,Sua chieu dai cuboid track 3 f10-19 ve ~4.35 m khop cum LiDAR (size_cv <= 0.05); cam05 khong lech calib/sync
+sequence_02,cam01,khong,khong,0,0,,Release,
+sequence_02,cam03,khong,khong,0,0,,Release,
+sequence_02,cam05,khong,khong,0,0,,Release,
+sequence_03,cam01,khong,khong,3,0,LBL,Rework,Sua yaw_flip track 2 (f6-9) va dao lai ID swap track 4 & 6 (f12-19) de implied_speed <= 50 m/s; cam01 khong lech calib/sync
+sequence_03,cam03,khong,khong,3,0,LBL,Rework,Sua yaw_flip track 2 (f6-9) va dao lai ID swap track 4 & 6 (f12-19); cam03 khong lech calib/sync
+sequence_03,cam05,khong,co,3,0,SNS,Rework,Dong bo lai timestamp cam05 (f0-19) de moving-static <= 6.0 px va sua ID swap track 4 & 6 (f12-19; LBL)
+sequence_04,cam01,khong,khong,2,0,LBL,Rework,Thu gon cuboid track 5 f0-19 tu 9.50 m ve ~4.77 m (LBL) va xoa box ma track 90 f4-11 (MDL); cam01 khong lech calib/sync
+sequence_04,cam03,khong,khong,0,0,,Release,
+sequence_04,cam05,khong,khong,2,0,LBL,Rework,Thu gon cuboid track 5 f0-19 tu 9.50 m ve ~4.77 m (LBL) va xoa box ma track 90 f4-11 (MDL); cam05 khong lech calib/sync
+sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,Chua nhan du lieu day27_holdout_seq05.zip; chay fusion_checks_l2.py mot lan voi nguong lock-d27 va xac nhan co
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Chua nhan du lieu day27_holdout_seq05.zip; chay fusion_checks_l2.py mot lan voi nguong lock-d27 va xac nhan co
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Chua nhan du lieu day27_holdout_seq05.zip; chay fusion_checks_l2.py mot lan voi nguong lock-d27 va xac nhan co

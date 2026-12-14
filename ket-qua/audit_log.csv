@@ -1,0 +1,17 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,2,cam03,P1,Kiem tra moc truoc buoc nhay calib_step cam03 f8-19 (xe do track 2),Khop tot (lech 0.8 px; 376 diem LiDAR)
+sequence_01,8,2,cam03,P1,Xac nhan co calib_step cam03 tai f8 tren xe do track 2,Xe do lech manh 15.8 px (trung vi xe do f8-19 la 18.7 px) -> dau hieu lech calibration
+sequence_01,8,7,cam03,P1,So sanh xe chay track 7 (13.1 m/s) cung frame f8 cam03 de tach calib va dong bo,Xe chay lech 23.6 px (trung vi xe chay f8-19 la 20.5 px); ca xe do va xe chay lech tuong duong -> xac nhan calib_step (SNS)
+sequence_01,9,3,cam01,P1,Kiem tra moc truoc co size_drift track 3 f10-19,Cuboid l=4.35 m khop cum diem LiDAR (358 diem; lech hinh chieu 3.0 px)
+sequence_01,10,3,cam01,P1,Xac nhan co size_drift track 3 tai f10 (+25% chieu dai),Cuboid keo dai l=5.44 m trong khi cum diem LiDAR van dai 4.35 m (352 diem) -> xac nhan size_drift (LBL)
+sequence_02,1,2,cam03,P1,Kiem tra mau sequence sach (0 co) tai f1 cam03 co gap lon nhat (4.48 px) tren xe do,Xe do track 2 khop tot (3.6 px; 357 diem LiDAR)
+sequence_02,1,7,cam03,P1,Kiem tra mau xe chay track 7 tai f1 cam03 cua sequence_02 de chac nguong khong qua long,Xe chay lech 8.1 px chi o 1 frame don le (f0-f19 trung vi 2.2 px) -> xac nhan sequence_02 sach
+sequence_03,3,3,cam05,P1,Xac nhan co moving_only cam05 f0-9 tren xe do track 3 tai f3,Xe do track 3 khop anh (lech 3.3 px; trung vi xe do f0-9 la 1.9 px)
+sequence_03,3,7,cam05,P1,So sanh xe chay track 7 (11.5 m/s) tren cam05 f3,Xe chay track 7 lech 14.7 px du xe do van khop -> dau hieu lech dong bo thoi gian
+sequence_03,3,10,cam05,P1,Kiem tra xe chay nhanh track 10 (12.9 m/s) tren cam05 f3 de xac nhan do lech tang theo van toc va cu ly,Track 10 lech 92.3 px (trung vi xe chay f0-9 la 12.5 px so voi xe do 1.9 px) -> xac nhan moving_only (SNS/PRC)
+sequence_03,5,2,cam01,P1,Kiem tra moc truoc co yaw_flip track 2 f6-9,Track 2 tai f5 co yaw=-180.0 do dung huong hang xe do
+sequence_03,6,2,cam01,P1,Xac nhan co yaw_flip track 2 tai f6,Yaw lat nguoc 180.0 do sang 0.0 do tu f6 den f9 roi lat lai o f10 -> xac nhan yaw_flip (LBL)
+sequence_03,12,4,cam01,P1,Xac nhan co implied_speed 84 m/s track 4 f11->12,Track 4 nhay 8.5 m trong 0.1 s sang vi tri cu cua track 6 (x=31.5 m; l doi 4.42->4.48 m) -> xac nhan ID swap (LBL)
+sequence_03,12,6,cam01,P1,Xac nhan co implied_speed 84 m/s track 6 f11->12,Track 6 nhay 8.4 m trong 0.1 s sang vi tri cu cua track 4 (x=23.1 m; l doi 4.48->4.42 m) -> xac nhan hoan doi ID voi track 4 (LBL)
+sequence_04,0,5,cam01,P1,Xac nhan co size_plausible track 5 f0-19 (l=9.50 m),Cuboid l=9.50 m nhung cum LiDAR chi dai 4.77 m (224 diem) va 2D box rong 109.4 px vs chieu 155.4 px -> xac nhan box sai kich thuoc (LBL)
+sequence_04,6,90,cam01,P1,Xac nhan co no_support track 90 f4-11 (< 10 diem LiDAR),Box 4.50x1.80x1.50 m co 0 diem LiDAR suot f4-f11 va khong co xe tuong ung tren anh 2D -> xac nhan box ma/ghost (MDL)

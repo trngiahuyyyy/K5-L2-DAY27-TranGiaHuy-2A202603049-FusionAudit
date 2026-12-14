@@ -1,0 +1,21 @@
+# Quyết định bàn giao · Day 27
+
+Quyết định được chốt ở **đơn vị nhỏ nhất đúng** (từng camera từ frame cụ thể, từng track cụ thể, hoặc toàn sequence khi chưa kiểm).
+
+| Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
+| --- | --- | --- | --- | --- |
+| `sequence_01` | `cam03`, frame 8–19 | **Rework** (`SNS`) | Trung vị lệch nhảy từ `1,2–3,0 px` (f0–7) lên `19,2 px` (`1,10° > 0,5°`) ở f8–19; cả xe đỗ (`18,7 px`) lẫn xe chạy (`20,5 px`) đều lệch như nhau | Hiệu chỉnh lại ngoại tham số `cam03` từ frame 8–19 sao cho độ lệch trung vị toàn cảnh `≤ 0,5°` (~9 px) và chạy lại `calib_step` ra 0 cờ |
+| `sequence_01` | `track 3`, frame 10–19 | **Rework** (`LBL`) | `size_cv = 0,1111`; chiều dài `l` nhảy +25% từ `4,35 m` (f0–9) lên `5,44 m` (f10–19) trong khi cụm điểm LiDAR vẫn dài `4,35 m` | Chỉnh lại chiều dài cuboid track 3 trên f10–19 về `~4,35 m` khớp cụm điểm LiDAR, đạt `size_cv ≤ 0,05` |
+| `sequence_01` | `cam01` (f0–19), `cam05` (f0–19), `cam03` (f0–7) — phần cảm biến/calib & 9 track còn lại | **Release** | `cam01` trung vị `2,0–2,4 px`, `cam05` `2,2–2,4 px`, `cam03` f0–7 `≤ 0,17°`; 9 track còn lại `size_cv = 0,0`, `pts ≥ 345` | Đạt chuẩn sau khi tách riêng phần rework của `cam03` f8–19 và `track 3` f10–19 |
+| `sequence_02` | Toàn sequence (`cam01`, `cam03`, `cam05`, 10/10 track) | **Release** | 0/0 cờ; cả 3 camera trung vị `1,91–2,29 px` (max `0,24° < 0,5°`); 10/10 track `size_cv = 0,0`, `yaw_jump = 0,0°`, `pts ≥ 336`; kiểm mẫu f1 `cam03` xác nhận sạch | Không cần điều kiện bổ sung — phát hành lô sạch |
+| `sequence_03` | `cam05`, frame 0–19 (cờ mạnh nhất f0–9) | **Rework** (`SNS` / `PRC`) | Xe đỗ khớp (`1,9 px` f0–9; `2,1 px` cả seq), xe chạy lệch mạnh (`12,5 px` f0–9; `moving - static = 9,7 px > 6,0 px`; track 10 lệch `92,3 px` ở f3, track 8 lên `118,5 px` ở f15) | Kiểm tra và căn chỉnh lại đồng bộ timestamp giữa `cam05` và LiDAR cho toàn `sequence_03` sao cho `moving - static ≤ 6,0 px` và chạy lại `moving_only` ra 0 cờ |
+| `sequence_03` | `track 2`, frame 6–9 | **Rework** (`LBL`) | `max_yaw_jump_deg = 180,0°` tại f5→6 và lật ngược lại 180,0° tại f9→10 | Xoay lại góc `yaw` của track 2 trên f6–9 về `-180°` khớp hướng xe đỗ, đạt `max_yaw_jump_deg ≤ 120°` |
+| `sequence_03` | `track 4` & `track 6`, frame 12–19 | **Rework** (`LBL`) | `implied_speed = 84,5 m/s` (track 4) và `84,4 m/s` (track 6) tại f11→12; hai xe đỗ hoán đổi vị trí (`x=23,0 m ↔ 31,5 m`) và kích thước (`4,42 m ↔ 4,48 m`) | Đổi lại `track_id` của track 4 và track 6 từ frame 12–19 để giữ định danh liên tục (`implied_speed ≤ 50 m/s`) |
+| `sequence_03` | `cam01` & `cam03` — phần cảm biến/calib/sync & 7 track còn lại | **Release** | `cam01` static `2,19 px` / moving `1,71 px`; `cam03` static `2,05 px` / moving `2,23 px`; 7 track còn lại không có cờ | Đạt chuẩn sau khi sửa riêng `cam05` và các track 2, 4, 6 |
+| `sequence_04` | `track 5`, frame 0–19 | **Rework** (`LBL`) | Cuboid gán `Car` dài `l = 9,50 m` (> giới hạn `6,0 m`), nhưng cụm LiDAR chỉ dài `4,77 m` (224–304 điểm) và 2D box rộng `109,4 px` so với hình chiếu `155,4 px` | Thu gọn chiều dài cuboid track 5 trên toàn f0–19 về `~4,77 m` khớp điểm LiDAR và ảnh 2D |
+| `sequence_04` | `track 90`, frame 4–11 | **Rework** (`MDL`) | `0` điểm LiDAR trong hộp suốt 8 frame liên tiếp (f4–11), `speed = 0,0 m/s`, không có detection 2D khớp trên mọi camera (box ma từ tiền gán nhãn) | Xóa track 90 (f4–11) và rà soát ngưỡng lọc điểm tối thiểu trong pipeline tiền gán nhãn |
+| `sequence_04` | `cam01`, `cam03`, `cam05` — phần cảm biến/calib/sync & 9 track còn lại | **Release** | Cả 3 camera trung vị static `1,79–3,08 px`, moving `2,09–2,92 px` (`< 0,25°`); 9/10 xe thật có `size_cv = 0,0`, `pts ≥ 346` | Đạt chuẩn sau khi sửa riêng track 5 và xóa box ma track 90 |
+| `sequence_05` | Toàn sequence (`cam01`, `cam03`, `cam05`) | **Hold** (`chua_kiem`) | Chưa nhận gói hold-out `day27_holdout_seq05.zip`; còn dự trữ `14/30` lượt mở ảnh | Sau khi khóa tag `lock-d27` và nhận `day27_holdout_seq05.zip`, chạy `fusion_checks_l2.py` **đúng 1 lần** bằng `ket-qua/thresholds.yaml` đã khóa, xác nhận cờ và cập nhật `qc6.csv` |
+
+Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
+Hold: ghi rõ cần kiểm gì thêm.
