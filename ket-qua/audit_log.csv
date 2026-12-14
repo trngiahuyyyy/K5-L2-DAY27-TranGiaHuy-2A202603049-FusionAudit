@@ -15,3 +15,8 @@ sequence_03,12,4,cam01,P1,Xac nhan co implied_speed 84 m/s track 4 f11->12,Track
 sequence_03,12,6,cam01,P1,Xac nhan co implied_speed 84 m/s track 6 f11->12,Track 6 nhay 8.4 m trong 0.1 s sang vi tri cu cua track 4 (x=23.1 m; l doi 4.48->4.42 m) -> xac nhan hoan doi ID voi track 4 (LBL)
 sequence_04,0,5,cam01,P1,Xac nhan co size_plausible track 5 f0-19 (l=9.50 m),Cuboid l=9.50 m nhung cum LiDAR chi dai 4.77 m (224 diem) va 2D box rong 109.4 px vs chieu 155.4 px -> xac nhan box sai kich thuoc (LBL)
 sequence_04,6,90,cam01,P1,Xac nhan co no_support track 90 f4-11 (< 10 diem LiDAR),Box 4.50x1.80x1.50 m co 0 diem LiDAR suot f4-f11 va khong co xe tuong ung tren anh 2D -> xac nhan box ma/ghost (MDL)
+sequence_05,11,2,cam01,P1,Kiem tra moc truoc buoc nhay calib_step cam01 f12-19 cua sequence_05 (xe do track 2),Khop tot (lech 2.6 px; 347+ diem LiDAR)
+sequence_05,12,2,cam01,P1,Xac nhan co calib_step cam01 tai f12 tren xe do track 2,Xe do nhay len 19.3 px (trung vi xe do f12-19 la 13.4 px) -> dau hieu lech calibration
+sequence_05,12,9,cam01,P1,So sanh xe chay track 9 (11.3 m/s) cung frame f12 cam01 de tach calib va dong bo,Xe chay nhay tu 0.8 px (f11) len 11.4 px (f12; trung vi xe chay f12-19 la 12.4 px); ca hai nhom lech ~0.75 do -> xac nhan calib_step (SNS)
+sequence_05,15,3,cam01,P1,Xac nhan co implied_speed 95 m/s track 3 f14->15 tren sequence_05,Track 3 nhay 94.6 m/s tu xe do (18.9;-6.1; l=4.40 m) sang xe chay (13.6;1.8; l=4.31 m) -> xac nhan ID swap (LBL)
+sequence_05,15,8,cam01,P1,Xac nhan co implied_speed 91 m/s track 8 f14->15 tren sequence_05,Track 8 nhay 90.9 m/s tu xe chay (14.3;1.8; l=4.31 m) sang xe do (18.9;-6.0; l=4.40 m) -> xac nhan hoan doi ID voi track 3 (LBL)

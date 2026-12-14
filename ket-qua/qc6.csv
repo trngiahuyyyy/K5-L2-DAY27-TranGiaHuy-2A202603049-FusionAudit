@@ -11,6 +11,6 @@ sequence_03,cam05,khong,co,3,0,SNS,Rework,Dong bo lai timestamp cam05 (f0-19) de
 sequence_04,cam01,khong,khong,2,0,LBL,Rework,Thu gon cuboid track 5 f0-19 tu 9.50 m ve ~4.77 m (LBL) va xoa box ma track 90 f4-11 (MDL); cam01 khong lech calib/sync
 sequence_04,cam03,khong,khong,0,0,,Release,
 sequence_04,cam05,khong,khong,2,0,LBL,Rework,Thu gon cuboid track 5 f0-19 tu 9.50 m ve ~4.77 m (LBL) va xoa box ma track 90 f4-11 (MDL); cam05 khong lech calib/sync
-sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,Chua nhan du lieu day27_holdout_seq05.zip; chay fusion_checks_l2.py mot lan voi nguong lock-d27 va xac nhan co
-sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Chua nhan du lieu day27_holdout_seq05.zip; chay fusion_checks_l2.py mot lan voi nguong lock-d27 va xac nhan co
-sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Chua nhan du lieu day27_holdout_seq05.zip; chay fusion_checks_l2.py mot lan voi nguong lock-d27 va xac nhan co
+sequence_05,cam01,12,khong,3,0,SNS,Rework,Hieu chinh lai ngoai tham so cam01 tu frame 12-19 de do lech trung vi <= 0.5 do (f0-11 dat) va dao lai ID swap track 3 & 8 (f15-19; LBL)
+sequence_05,cam03,khong,khong,1,0,LBL,Rework,Dao lai ID swap track 3 & 8 tu frame 15-19 de implied_speed <= 50 m/s; cam03 khong lech calib/sync
+sequence_05,cam05,khong,khong,2,0,LBL,Rework,Dao lai ID swap track 3 & 8 tu frame 15-19 de implied_speed <= 50 m/s; cam05 khong lech calib/sync

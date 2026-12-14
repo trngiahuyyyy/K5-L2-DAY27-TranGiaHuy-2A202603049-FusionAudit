@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27
 
-Quyết định được chốt ở **đơn vị nhỏ nhất đúng** (từng camera từ frame cụ thể, từng track cụ thể, hoặc toàn sequence khi chưa kiểm).
+Quyết định được chốt ở **đơn vị nhỏ nhất đúng** (từng camera từ frame cụ thể, từng track cụ thể, hoặc toàn sequence khi sạch).
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,9 @@ Quyết định được chốt ở **đơn vị nhỏ nhất đúng** (từng c
 | `sequence_04` | `track 5`, frame 0–19 | **Rework** (`LBL`) | Cuboid gán `Car` dài `l = 9,50 m` (> giới hạn `6,0 m`), nhưng cụm LiDAR chỉ dài `4,77 m` (224–304 điểm) và 2D box rộng `109,4 px` so với hình chiếu `155,4 px` | Thu gọn chiều dài cuboid track 5 trên toàn f0–19 về `~4,77 m` khớp điểm LiDAR và ảnh 2D |
 | `sequence_04` | `track 90`, frame 4–11 | **Rework** (`MDL`) | `0` điểm LiDAR trong hộp suốt 8 frame liên tiếp (f4–11), `speed = 0,0 m/s`, không có detection 2D khớp trên mọi camera (box ma từ tiền gán nhãn) | Xóa track 90 (f4–11) và rà soát ngưỡng lọc điểm tối thiểu trong pipeline tiền gán nhãn |
 | `sequence_04` | `cam01`, `cam03`, `cam05` — phần cảm biến/calib/sync & 9 track còn lại | **Release** | Cả 3 camera trung vị static `1,79–3,08 px`, moving `2,09–2,92 px` (`< 0,25°`); 9/10 xe thật có `size_cv = 0,0`, `pts ≥ 346` | Đạt chuẩn sau khi sửa riêng track 5 và xóa box ma track 90 |
-| `sequence_05` | Toàn sequence (`cam01`, `cam03`, `cam05`) | **Hold** (`chua_kiem`) | Chưa nhận gói hold-out `day27_holdout_seq05.zip`; còn dự trữ `14/30` lượt mở ảnh | Sau khi khóa tag `lock-d27` và nhận `day27_holdout_seq05.zip`, chạy `fusion_checks_l2.py` **đúng 1 lần** bằng `ket-qua/thresholds.yaml` đã khóa, xác nhận cờ và cập nhật `qc6.csv` |
+| `sequence_05` | `cam01`, frame 12–19 *(hold-out)* | **Rework** (`SNS`) | Trung vị lệch nhảy từ `1,6–2,9 px` (f0–11) lên `13,0 px` (`0,75° > 0,5°`) ở f12–19; cả xe đỗ (`13,4 px`) lẫn xe chạy (`12,4 px`) đều nhảy cùng mức | Hiệu chỉnh lại ngoại tham số `cam01` từ frame 12–19 sao cho độ lệch trung vị `≤ 0,5°` (~9 px) và chạy lại `calib_step` ra 0 cờ; đoạn f0–11 đạt chuẩn |
+| `sequence_05` | `track 3` & `track 8`, frame 15–19 *(hold-out)* | **Rework** (`LBL`) | `implied_speed = 94,6 m/s` (track 3) và `90,9 m/s` (track 8) tại f14→15; xe đỗ tại `(18,9; -6,1; l=4,40 m)` hoán đổi ID với xe chạy tại `(13,6; 1,8; l=4,31 m)` | Hoán đổi lại `track_id` của track 3 và track 8 từ frame 15–19 để giữ định danh liên tục (`implied_speed ≤ 50 m/s`) |
+| `sequence_05` | `cam03` (f0–19), `cam05` (f0–19), `cam01` (f0–11) — phần cảm biến/calib/sync & 8 track còn lại | **Release** | `cam03` static `2,29 px` / moving `2,62 px`; `cam05` static `2,18 px` / moving `2,09 px`; `cam01` f0–11 `≤ 0,17°`; 8 track còn lại `size_cv = 0,0`, `pts ≥ 332` | Đạt chuẩn sau khi tách riêng rework `cam01` f12–19 và cặp ID swap track 3 & 8 (f15–19) |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.
